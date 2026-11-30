@@ -17,3 +17,25 @@ cd nve-resources && git sparse-checkout set whisper-small-ct2-int8/v1
 | Resource | Version | Size | Licence |
 |---|---|---|---|
 | `whisper-small-ct2-int8` | v1 | 248 MB (6 parts) | MIT (OpenAI weights, SYSTRAN tooling) |
+
+## Asset library (`assets/`, nve ADR 054)
+
+Sound effects, music, fonts and emoji that nve reads through the `nve.assets/1` catalog
+(`schema/nve.assets-1.schema.json`, a copy of nve's `core/nve/schema/assets.schema.json`).
+
+- `assets/catalog/v<N>.json`: the catalog. Each version is immutable; nve pins one by its SHA-256 in `resources.json`.
+- `assets/<type>/v<N>/`: pack folders. A pack listed by a published catalog is never changed; fixes go into the next
+  version.
+- Only licences that allow redistribution (CC0, CC BY, OFL, Apache-2.0, MIT). Every asset records its source and, for
+  CC BY, the credit line nve prints with each video. Summary: [LICENSES.md](LICENSES.md) (generated).
+
+Adding assets (needs ffmpeg, Python with `jsonschema numpy fonttools`):
+
+```bash
+python3 tools/curate.py add <file-or-url> --type sfx --id whoosh-air-1 --license CC0-1.0 \
+    --source-url https://... --author "..." --roles transition --intensity 2
+python3 tools/curate.py build --pack sfx/v1
+python3 tools/curate.py check
+```
+
+`build` prints the catalog hash to pin in nve. CI runs `check` on every push.

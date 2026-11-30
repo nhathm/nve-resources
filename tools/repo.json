@@ -1,0 +1,6 @@
+{
+  "_doc": "Settings of this asset repo for tools/curate.py. A Pro library uses the same tools with its own source/tier.",
+  "source": "nve-resources",
+  "tier": "free",
+  "licenses_allowed": ["CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "OFL-1.1", "Apache-2.0", "MIT"]
+}
