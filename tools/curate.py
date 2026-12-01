@@ -231,6 +231,15 @@ def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> 
                 break
             gain -= over + 0.5
             enc(f"volume={gain:.2f}dB")
+    else:   # one-pass loudnorm misses TP -1 on dense masters (one track came out at +2.1 dBTP), and a plain gain cut
+        # loses up to 6 LU: a brickwall limiter keeps -14 LUFS; lower its ceiling while AAC still overshoots -1 dBTP
+        lim = 0.79   # -2 dBFS
+        for _ in range(5):
+            over = _loudness(dst).get("peak_db", -99) + 1.0
+            if over <= 0.3:
+                break
+            lim *= 10 ** (-(over + 0.2) / 20)
+            enc(f"{af},alimiter=limit={lim:.3f}:attack=5:release=50:level=0")
     tmp.unlink()
 
 
@@ -296,6 +305,9 @@ def cmd_build(a: argparse.Namespace) -> None:
                 entry["title"] = it["source"].get("title", it["id"])
                 if "bpm" not in entry:
                     entry["bpm"] = _bpm(dst)
+                if "tempo" not in entry and entry["bpm"]:
+                    b = entry["bpm"]
+                    entry["tempo"] = "slow" if b < 90 else "medium" if b < 110 else "medium-fast" if b < 130 else "fast"
         elif typ == "font":
             family = it.get("family") or die(f"{aid}: --family is required for a font")
             files = _font(src, ASSETS / pack / family.replace(" ", ""), family)
