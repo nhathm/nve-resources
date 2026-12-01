@@ -14,6 +14,7 @@ already lists is closed: new or fixed assets go into the next one (sfx/v2), neve
 
 `build` per type:
     sfx   trim silence at both ends, peak to -1 dBFS, 48 kHz stereo AAC .m4a; measures duration, loudness, attack_ms
+          (--bed: no trim, -24 LUFS / -3 dBTP, for ambience and walla)
     bgm   loudness to -14 LUFS (true peak -1), 48 kHz stereo AAC 128k .m4a; measures duration, loudness, bpm
           (when --bpm was not given)
     font  copies the .ttf files of a folder; refuses a family without full Vietnamese coverage (needs fontTools)
@@ -157,6 +158,10 @@ def cmd_add(a: argparse.Namespace) -> None:
             meta[key] = getattr(a, key)
     if a.type == "bgm":
         meta["loopable"], meta["vocals"] = a.loopable, a.vocals
+    if a.bed:
+        if a.type != "sfx":
+            die("--bed is for sfx (ambience and walla beds)")
+        meta["bed"] = True
     (INBOX / f"{a.type}--{a.id}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"queued {aid} ({dest.name}); run: python3 tools/curate.py build --pack {'fonts' if a.type == 'font' else a.type}/vN")
 
@@ -199,7 +204,7 @@ def _attack_ms(p: Path) -> float:
     return round(float(np.argmax(env)) / 48.0, 1)
 
 
-def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> None:
+def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None, bed: bool = False) -> None:
     tmp = dst.with_suffix(".tmp.wav")
     cut = ["-ss", f"{clip[0]}", "-to", f"{clip[1]}"] if clip else []
     fade = ""
@@ -210,7 +215,7 @@ def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> 
         if clip[1] < _probe_duration(src) - 0.01:
             d = round(min(0.3, length * 0.15), 3)
             fade += f"afade=t=out:st={length - d:.3f}:d={d},"
-    if kind == "sfx":
+    if kind == "sfx" and not bed:
         trim = fade + ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.005,areverse,"
                 "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,areverse")
         run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), "-af", trim, "-ar", "48000", "-ac", "2", str(tmp)])
@@ -219,12 +224,13 @@ def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> 
     else:
         run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), *(["-af", fade.rstrip(",")] if fade else []),
              "-ar", "48000", "-ac", "2", str(tmp)])
-        af = "loudnorm=I=-14:TP=-1:LRA=11"
+        # an ambience bed keeps its quiet start and sits well below music: -24 LUFS, peak -3
+        af = "loudnorm=I=-24:TP=-3:LRA=11" if bed else "loudnorm=I=-14:TP=-1:LRA=11"
     rate = "192k" if kind == "sfx" else "128k"   # music sits under a voice: 128k AAC is transparent enough there
     enc = lambda f: run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f, "-ar", "48000", "-ac", "2",
                          "-c:a", "aac", "-b:a", rate, "-map_metadata", "-1", str(dst)])
     enc(af)
-    if kind == "sfx":   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
+    if kind == "sfx" and not bed:   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
         for _ in range(4):
             over = _max_volume(dst) + 1.0
             if over <= 0.3:
@@ -295,7 +301,7 @@ def cmd_build(a: argparse.Namespace) -> None:
         if typ in ("sfx", "bgm"):
             dst = ASSETS / pack / f"{it['id']}.m4a"
             dst.parent.mkdir(parents=True, exist_ok=True)
-            _audio(src, dst, typ, it.get("clip"))
+            _audio(src, dst, typ, it.get("clip"), bed=it.get("bed", False))
             files = {"main": dst}
             entry["duration"] = _probe_duration(dst)
             entry["loudness"] = _loudness(dst)
@@ -373,6 +379,13 @@ def cmd_check(_: argparse.Namespace) -> None:
         if cat.get("version") != v:
             errs.append(f"{f.name}: version field is {cat.get('version')}")
         errs += [f"{f.name}: {e}" for e in validate(cat)]
+        names: dict[str, str] = {}   # a name (id or alias) must point at one asset per type, or lookup is ambiguous
+        for aid, a in cat["assets"].items():
+            typ, name = aid.split("/", 1)
+            for n in [name] + a.get("aliases", []):
+                other = names.setdefault(f"{typ}/{n}", aid)
+                if other != aid:
+                    errs.append(f"{f.name}: {typ}/{n} names both {other} and {aid}")
         for aid, a in cat["assets"].items():
             for fe in a["files"].values():
                 p = ASSETS / fe["path"]
@@ -444,6 +457,8 @@ def main() -> None:
     p.add_argument("--loopable", action="store_true", help="bgm: the file loops seamlessly")
     p.add_argument("--vocals", action="store_true", help="bgm: has sung or spoken vocals")
     p.add_argument("--name", help="emoji: short name, e.g. joy")
+    p.add_argument("--bed", action="store_true",
+                   help="sfx: a continuous bed (ambience, walla): keep silences, loudness to -24 LUFS instead of peak -1")
     p = sub.add_parser("build")
     p.add_argument("--pack", required=True)
     sub.add_parser("check")
