@@ -7,6 +7,9 @@
         [--clip 12.0-13.5]   # sfx/bgm: keep only this part of a long source file (seconds)
     python3 tools/curate.py build --pack sfx/v1      # process the inbox items of that type into a new pack
     python3 tools/curate.py check                    # what CI runs: schema, hashes, licences, stray files
+    python3 tools/curate.py meta --file changes.json # new catalog with curated fields changed, files untouched
+    python3 tools/curate.py meta --noto-api <api.json or URL>   # emoji category + tags from Noto's api.json
+    python3 tools/curate.py add <file> --replace ...  # a fixed file for a published id, built into the next pack
 
 Rules (ADR 047): only licences in tools/repo.json enter git; every asset records its source, and CC BY ones their
 credit line. Downloads wait in tools/.inbox/ (git-ignored) until `build`. A pack folder that a committed catalog
@@ -15,7 +18,7 @@ already lists is closed: new or fixed assets go into the next one (sfx/v2), neve
 `build` per type:
     sfx   trim silence at both ends, peak to -1 dBFS, 48 kHz stereo AAC .m4a; measures duration, loudness, attack_ms
           (--bed: no trim, -24 LUFS / -3 dBTP, for ambience and walla)
-    bgm   loudness to -14 LUFS (true peak -1), 48 kHz stereo AAC 128k .m4a; measures duration, loudness, bpm
+    bgm   loudness to -14 LUFS (true peak -1; gain + limiter at 192 kHz, corrected until it lands), 48 kHz stereo AAC 128k .m4a; measures duration, loudness, bpm
           (when --bpm was not given)
     font  copies the .ttf files of a folder; refuses a family without full Vietnamese coverage (needs fontTools)
     emoji copies a Lottie JSON after checking it parses as one (id = codepoint; --name from the emoji's tag)
@@ -124,8 +127,11 @@ def cmd_add(a: argparse.Namespace) -> None:
     if not ID_RX.match(a.id):
         die("--id: letters, digits, '.', '_' or '-' (sfx/bgm/emoji lowercase; fonts: family without spaces)")
     aid = f"{a.type}/{a.id}"
-    if aid in latest()["assets"]:
-        die(f"{aid} is already published; use a new id (and --alias) or mark the old one deprecated")
+    if aid in latest()["assets"] and not a.replace:
+        die(f"{aid} is already published: --replace puts a fixed file in the next pack under the same id, "
+            "or use a new id (and --alias)")
+    if a.replace and aid not in latest()["assets"]:
+        die(f"--replace: {aid} is not published")
     INBOX.mkdir(parents=True, exist_ok=True)
     src = a.input
     if re.match(r"^https?://", src):
@@ -153,11 +159,13 @@ def cmd_add(a: argparse.Namespace) -> None:
         val = getattr(a, key)
         if val:
             meta["aliases" if key == "alias" else key] = [x.strip() for x in val.split(",") if x.strip()]
-    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy", "bpm", "name"):
+    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy", "bpm", "name", "category"):
         if getattr(a, key, None) is not None:
             meta[key] = getattr(a, key)
-    if a.type == "bgm":
+    if a.type == "bgm" and not a.replace:
         meta["loopable"], meta["vocals"] = a.loopable, a.vocals
+    if a.replace:
+        meta["replace"] = True   # build keeps the published metadata; fields given here win
     if a.bed:
         if a.type != "sfx":
             die("--bed is for sfx (ambience and walla beds)")
@@ -224,29 +232,42 @@ def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None, bed
     else:
         run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), *(["-af", fade.rstrip(",")] if fade else []),
              "-ar", "48000", "-ac", "2", str(tmp)])
-        # an ambience bed keeps its quiet start and sits well below music: -24 LUFS, peak -3
-        af = "loudnorm=I=-24:TP=-3:LRA=11" if bed else "loudnorm=I=-14:TP=-1:LRA=11"
     rate = "192k" if kind == "sfx" else "128k"   # music sits under a voice: 128k AAC is transparent enough there
     enc = lambda f: run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f, "-ar", "48000", "-ac", "2",
                          "-c:a", "aac", "-b:a", rate, "-map_metadata", "-1", str(dst)])
-    enc(af)
-    if kind == "sfx" and not bed:   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
-        for _ in range(4):
+    if kind == "sfx" and not bed:
+        enc(af)
+        for _ in range(4):   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
             over = _max_volume(dst) + 1.0
             if over <= 0.3:
                 break
             gain -= over + 0.5
             enc(f"volume={gain:.2f}dB")
-    else:   # one-pass loudnorm misses TP -1 on dense masters (one track came out at +2.1 dBTP), and a plain gain cut
-        # loses up to 6 LU: a brickwall limiter keeps -14 LUFS; lower its ceiling while AAC still overshoots -1 dBTP
-        lim = 0.79   # -2 dBFS
-        for _ in range(5):
-            over = _loudness(dst).get("peak_db", -99) + 1.0
-            if over <= 0.3:
-                break
-            lim *= 10 ** (-(over + 0.2) / 20)
-            enc(f"{af},alimiter=limit={lim:.3f}:attack=5:release=50:level=0")
+    else:
+        _level(tmp, dst, enc, target=-24.0 if bed else -14.0, ceiling=-3.0 if bed else -1.0)
     tmp.unlink()
+
+
+def _level(tmp: Path, dst: Path, enc, target: float, ceiling: float) -> None:
+    """Music and beds: integrated loudness to `target` LUFS, true peak under `ceiling` dBTP.
+
+    A linear gain plus a brickwall limiter, corrected from what the encoded file measures. One-pass loudnorm missed
+    on wide-range masters (a quiet harpsichord piece came out at -17.8 LUFS, a piece with 14.6 LU of range at -11.8),
+    and a plain gain cut to meet the peak loses up to 6 LU.
+    """
+    gain = target - _loudness(tmp).get("lufs", target)
+    lim = 10 ** ((ceiling - 1.0) / 20)   # limiter ceiling 1 dB under the target: AAC adds inter-sample overshoot
+    for _ in range(12):   # limit at 192 kHz so it also catches the peaks between samples
+        enc(f"aresample=192000,volume={gain:.2f}dB,alimiter=limit={lim:.4f}:attack=1:release=50:level=0:latency=1,"
+            "aresample=48000")
+        got = _loudness(dst)
+        miss, over = target - got.get("lufs", target), got.get("peak_db", -99.0) - ceiling
+        if abs(miss) <= 0.5 and over <= 0.3:
+            return
+        gain += miss          # the limiter eats loudness on peaky tracks: push the gain until the level lands
+        if over > 0.3:
+            lim *= 10 ** (-(over + 0.2) / 20)
+    die(f"{dst.name}: could not reach {target} LUFS / {ceiling} dBTP (last {got})")
 
 
 def _font(src: Path, dst_dir: Path, family: str) -> dict:
@@ -294,8 +315,12 @@ def cmd_build(a: argparse.Namespace) -> None:
         src = INBOX / it["input"]
         entry = {"type": typ, "pack": pack, "license": it["license"], "source": it["source"],
                  "attribution": it["attribution"]}
+        if it.get("replace"):   # same id, fixed file: keep what was curated by hand, re-measure the rest below
+            old = {k: v for k, v in cat["assets"][aid].items() if k not in MEASURED}
+            entry = {**old, **{k: v for k, v in entry.items() if k != "source"}, "pack": pack,
+                     "source": {**old["source"], **{k: v for k, v in it["source"].items() if k != "retrieved"}}}
         for k in ("tags", "roles", "mood", "aliases", "intensity", "tempo", "energy", "role", "codepoint", "bpm",
-                  "loopable", "vocals", "name"):
+                  "loopable", "vocals", "name", "category"):
             if k in it:
                 entry[k] = it[k]
         if typ in ("sfx", "bgm"):
@@ -334,6 +359,53 @@ def cmd_build(a: argparse.Namespace) -> None:
     write_catalog(cat, new)
     for it in items:
         (INBOX / f"{typ}--{it['id']}.json").unlink()
+
+
+MEASURED = ("files", "duration", "loudness", "attack_ms")   # build measures these again for a replaced file
+EDITABLE = {"title", "tags", "aliases", "deprecated", "roles", "intensity", "bpm", "tempo", "mood", "energy",
+            "loopable", "vocals", "role", "name", "category"}
+NOTO_CATEGORIES = {"Smileys and emotions": "smileys", "People": "people", "Animals and nature": "animals-nature",
+                   "Food and drink": "food-drink", "Activities and events": "activities",
+                   "Travel and places": "travel-places", "Objects": "objects", "Symbols": "symbols", "Flags": "flags"}
+
+
+def cmd_meta(a: argparse.Namespace) -> None:
+    """New catalog with curated fields changed on published assets; files and packs stay as they are."""
+    cat = latest()
+    new = json.loads(json.dumps(cat["assets"]))
+    changes: dict[str, dict] = {}
+    if a.file:
+        changes = json.loads(Path(a.file).read_text(encoding="utf-8"))
+    if a.noto_api:
+        src = a.noto_api
+        raw = (urllib.request.urlopen(src, timeout=60).read() if re.match(r"^https?://", src)
+               else Path(src).read_bytes())
+        icons = {i["codepoint"]: i for i in json.loads(raw)["icons"]}
+        for aid, x in new.items():
+            ic = icons.get(x.get("codepoint", "")) if x["type"] == "emoji" else None
+            if not ic:
+                continue
+            tags = [t.strip(":").replace("_", "-") for t in ic.get("tags", [])]
+            ch = changes.setdefault(aid, {})
+            ch.setdefault("category", NOTO_CATEGORIES.get((ic.get("categories") or [""])[0]))
+            ch.setdefault("tags", list(dict.fromkeys(x.get("tags", []) + tags)))
+    for aid, ch in changes.items():
+        if aid not in new:
+            die(f"meta: {aid} is not published")
+        bad = set(ch) - EDITABLE
+        if bad:
+            die(f"meta: {aid}: {', '.join(sorted(bad))} cannot change here (files, licence and source need a new "
+                "pack: add --replace)")
+        for k, v in ch.items():
+            if v is None:
+                new[aid].pop(k, None)
+            else:
+                new[aid][k] = v
+    diff = [aid for aid in new if new[aid] != cat["assets"][aid]]
+    if not diff:
+        die("meta: nothing changes")
+    print(f"meta: {len(diff)} asset(s) changed")
+    write_catalog(cat, new)
 
 
 def write_catalog(old: dict, assets: dict) -> None:
@@ -457,13 +529,20 @@ def main() -> None:
     p.add_argument("--loopable", action="store_true", help="bgm: the file loops seamlessly")
     p.add_argument("--vocals", action="store_true", help="bgm: has sung or spoken vocals")
     p.add_argument("--name", help="emoji: short name, e.g. joy")
+    p.add_argument("--category", help="emoji: smileys, people, animals-nature, food-drink, activities, "
+                                       "travel-places, objects, symbols or flags")
+    p.add_argument("--replace", action="store_true",
+                   help="republish a published id with a fixed file in the next pack (keeps its metadata)")
     p.add_argument("--bed", action="store_true",
                    help="sfx: a continuous bed (ambience, walla): keep silences, loudness to -24 LUFS instead of peak -1")
     p = sub.add_parser("build")
     p.add_argument("--pack", required=True)
+    p = sub.add_parser("meta", help="change curated fields (tags, mood, category…) of published assets")
+    p.add_argument("--file", help="JSON {\"<type>/<id>\": {\"field\": value or null}}")
+    p.add_argument("--noto-api", help="emoji: fill category and tags from Noto's api.json (file or URL)")
     sub.add_parser("check")
     a = ap.parse_args()
-    {"add": cmd_add, "build": cmd_build, "check": cmd_check}[a.cmd](a)
+    {"add": cmd_add, "build": cmd_build, "meta": cmd_meta, "check": cmd_check}[a.cmd](a)
 
 
 if __name__ == "__main__":

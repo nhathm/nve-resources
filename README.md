@@ -37,10 +37,19 @@ python3 tools/curate.py add <file-or-url> --type sfx --id whoosh-air-1 --license
 # --clip 12.0-13.5 keeps only that part of a long recording (fades added at mid-file cuts)
 python3 tools/curate.py build --pack sfx/v1
 python3 tools/curate.py check
+# fix a published file: same id, next pack, curated metadata kept
+python3 tools/curate.py add <file> --type bgm --id scissors --replace --license CC-BY-4.0 --source-url ... --attribution "..."
+# change curated fields only (no new files): tags, mood, energy, category…
+python3 tools/curate.py meta --file changes.json
+python3 tools/curate.py meta --noto-api https://googlefonts.github.io/noto-emoji-animation/data/api.json
 ```
 
 | Pack | Catalog | Content |
 |---|---|---|
 | `sfx/v1` | v1 | 105 CC0 sound effects (1.8 MB): Freesound (16 picks, some clipped), Kenney (86 from 4 packs), OpenGameArt (1) |
+| `emoji/v1` | v2 | 95 Noto animated emoji (CC BY 4.0) |
+| `bgm/v1` | v3 | 57 music tracks (40 Kevin MacLeod CC BY 4.0, 17 Freesound CC0), -14 LUFS |
+| `sfx/v2` | v4 | 86 Freesound CC0 sounds, ambience beds at -24 LUFS |
+| `bgm/v2` | v5 | `scissors`, `second-coming-no-percussion` re-levelled to -14 LUFS (v1 files were -17.8 / -11.8); v5 also gives every emoji a Noto `category` and tags |
 
 `build` prints the catalog hash to pin in nve. CI runs `check` on every push.

@@ -89,7 +89,10 @@
 
         "codepoint": {"type": "string", "pattern": "^[0-9a-f]{4,6}(_[0-9a-f]{4,6})*$"},
         "format": {"enum": ["lottie"]},
-        "name": {"type": "string"}
+        "name": {"type": "string"},
+        "category": {"enum": ["smileys", "people", "animals-nature", "food-drink", "activities", "travel-places",
+                              "objects", "symbols", "flags"],
+                     "description": "emoji: Noto's category (api.json), so a planner can list emoji by kind"}
       },
       "allOf": [
         {"if": {"properties": {"type": {"const": "font"}}},
