@@ -3,7 +3,8 @@
 
     python3 tools/curate.py add <file-or-url> --type sfx --id whoosh-air-1 --license CC0-1.0 \\
         --source-url https://... --author "..." [--title ...] [--tags a,b] [--roles transition] [--intensity 2] \\
-        [--mood vui,chill] [--tempo medium] [--attribution "..."] [--alias old-name] [--family "Be Vietnam Pro"]
+        [--mood vui,chill] [--tempo medium] [--attribution "..."] [--alias old-name] [--family "Be Vietnam Pro"] \\
+        [--clip 12.0-13.5]   # sfx/bgm: keep only this part of a long source file (seconds)
     python3 tools/curate.py build --pack sfx/v1      # process the inbox items of that type into a new pack
     python3 tools/curate.py check                    # what CI runs: schema, hashes, licences, stray files
 
@@ -112,6 +113,12 @@ def cmd_add(a: argparse.Namespace) -> None:
         die(f"licence {a.license} is not allowed here (ADR 047): {', '.join(REPO['licenses_allowed'])}")
     if a.license.startswith("CC-BY") and not a.attribution:
         die("a CC BY asset needs --attribution (the credit line the licence asks for)")
+    clip = None
+    if a.clip:
+        m = re.match(r"^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$", a.clip)
+        if not m or float(m.group(1)) >= float(m.group(2)) or a.type not in ("sfx", "bgm"):
+            die("--clip is START-END in seconds (START < END), for sfx/bgm only")
+        clip = [float(m.group(1)), float(m.group(2))]
     if not ID_RX.match(a.id):
         die("--id: letters, digits, '.', '_' or '-' (sfx/bgm/emoji lowercase; fonts: family without spaces)")
     aid = f"{a.type}/{a.id}"
@@ -136,6 +143,10 @@ def cmd_add(a: argparse.Namespace) -> None:
             "source": {k: v for k, v in {"url": a.source_url, "author": a.author, "title": a.title,
                                          "retrieved": dt.date.today().isoformat()}.items() if v},
             "attribution": a.attribution or None}
+    if clip:
+        meta["clip"] = clip   # the catalog records it in source.title, e.g. "Bell ding (2.0-3.1 s)"
+        title = meta["source"].get("title") or Path(src).name
+        meta["source"]["title"] = f"{title} ({clip[0]:g}-{clip[1]:g} s)"
     for key in ("tags", "roles", "mood", "alias"):
         val = getattr(a, key)
         if val:
@@ -185,19 +196,37 @@ def _attack_ms(p: Path) -> float:
     return round(float(np.argmax(env)) / 48.0, 1)
 
 
-def _audio(src: Path, dst: Path, kind: str) -> None:
+def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> None:
     tmp = dst.with_suffix(".tmp.wav")
+    cut = ["-ss", f"{clip[0]}", "-to", f"{clip[1]}"] if clip else []
+    fade = ""
+    if clip:   # a cut inside a sound would click: short fade-in after a mid-file start, longer fade-out before a mid-file end
+        length = min(clip[1], _probe_duration(src)) - clip[0]
+        if clip[0] > 0:
+            fade += "afade=t=in:d=0.01,"
+        if clip[1] < _probe_duration(src) - 0.01:
+            d = round(min(0.3, length * 0.15), 3)
+            fade += f"afade=t=out:st={length - d:.3f}:d={d},"
     if kind == "sfx":
-        trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.005,areverse,"
+        trim = fade + ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.005,areverse,"
                 "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.02,areverse")
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", trim, "-ar", "48000", "-ac", "2", str(tmp)])
+        run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), "-af", trim, "-ar", "48000", "-ac", "2", str(tmp)])
         gain = -1.0 - _max_volume(tmp)
         af = f"volume={gain:.2f}dB"
     else:
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-ar", "48000", "-ac", "2", str(tmp)])
+        run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), *(["-af", fade.rstrip(",")] if fade else []),
+             "-ar", "48000", "-ac", "2", str(tmp)])
         af = "loudnorm=I=-14:TP=-1:LRA=11"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", af, "-ar", "48000", "-ac", "2",
-         "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", str(dst)])
+    enc = lambda f: run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f, "-ar", "48000", "-ac", "2",
+                         "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", str(dst)])
+    enc(af)
+    if kind == "sfx":   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
+        for _ in range(4):
+            over = _max_volume(dst) + 1.0
+            if over <= 0.3:
+                break
+            gain -= over + 0.5
+            enc(f"volume={gain:.2f}dB")
     tmp.unlink()
 
 
@@ -250,7 +279,7 @@ def cmd_build(a: argparse.Namespace) -> None:
         if typ in ("sfx", "bgm"):
             dst = ASSETS / pack / f"{it['id']}.m4a"
             dst.parent.mkdir(parents=True, exist_ok=True)
-            _audio(src, dst, typ)
+            _audio(src, dst, typ, it.get("clip"))
             files = {"main": dst}
             entry["duration"] = _probe_duration(dst)
             entry["loudness"] = _loudness(dst)
@@ -364,6 +393,7 @@ def main() -> None:
     p.add_argument("--family")
     p.add_argument("--role", choices=["title", "caption", "fun", "elegant", "handwritten"])
     p.add_argument("--codepoint")
+    p.add_argument("--clip", help="START-END seconds: keep only this part (sfx/bgm)")
     p = sub.add_parser("build")
     p.add_argument("--pack", required=True)
     sub.add_parser("check")

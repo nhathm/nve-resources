@@ -34,8 +34,13 @@ Adding assets (needs ffmpeg, Python with `jsonschema numpy fonttools`):
 ```bash
 python3 tools/curate.py add <file-or-url> --type sfx --id whoosh-air-1 --license CC0-1.0 \
     --source-url https://... --author "..." --roles transition --intensity 2
+# --clip 12.0-13.5 keeps only that part of a long recording (fades added at mid-file cuts)
 python3 tools/curate.py build --pack sfx/v1
 python3 tools/curate.py check
 ```
+
+| Pack | Catalog | Content |
+|---|---|---|
+| `sfx/v1` | v1 | 105 CC0 sound effects (1.8 MB): Freesound (16 picks, some clipped), Kenney (86 from 4 packs), OpenGameArt (1) |
 
 `build` prints the catalog hash to pin in nve. CI runs `check` on every push.

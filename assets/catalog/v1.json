@@ -1,0 +1,3840 @@
+{
+ "schema": "nve.assets/1",
+ "source": "nve-resources",
+ "tier": "free",
+ "version": 1,
+ "generated": "2026-12-01",
+ "licenses_allowed": [
+  "CC0-1.0",
+  "CC-BY-4.0",
+  "CC-BY-3.0",
+  "OFL-1.1",
+  "Apache-2.0",
+  "MIT"
+ ],
+ "packs": {
+  "sfx/v1": {
+   "bytes": 1838800,
+   "files": 105
+  }
+ },
+ "assets": {
+  "sfx/boom-bass-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/D4XX/sounds/607253/",
+    "author": "D4XX",
+    "title": "Bass Impact",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "boom",
+    "bass",
+    "hook"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "aliases": [
+    "impact-bass-1"
+   ],
+   "intensity": 3,
+   "duration": 2.522,
+   "loudness": {
+    "lufs": -12.3,
+    "peak_db": -1.2
+   },
+   "attack_ms": 121.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/boom-bass-1.m4a",
+     "sha256": "85141366f3e59465595e7fe0ddaff8babdd554cdb718f2c09dc30a2ee43dbd34",
+     "bytes": 62651
+    }
+   }
+  },
+  "sfx/boom-bass-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/trevortjes/sounds/669192/",
+    "author": "trevortjes",
+    "title": "Bass impact.wav (0-6 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "boom",
+    "bass",
+    "long"
+   ],
+   "roles": [
+    "impact",
+    "comedy"
+   ],
+   "intensity": 3,
+   "duration": 5.991,
+   "loudness": {
+    "lufs": -16.0,
+    "peak_db": -0.9
+   },
+   "attack_ms": 54.3,
+   "files": {
+    "main": {
+     "path": "sfx/v1/boom-bass-2.m4a",
+     "sha256": "3566ee4331bac2c5fdabbe1c1d8b3ba20ffc5ebe0e33a7bac22c9ff0ca9a10bf",
+     "bytes": 152912
+    }
+   }
+  },
+  "sfx/boom-synth-drop": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/AlexLane/sounds/475005/",
+    "author": "AlexLane",
+    "title": "Synth Bass Drop Impact",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "boom",
+    "bass",
+    "synth",
+    "drop"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "aliases": [
+    "impact-bass-2"
+   ],
+   "intensity": 3,
+   "duration": 2.795,
+   "loudness": {
+    "lufs": -9.1,
+    "peak_db": -1.0
+   },
+   "attack_ms": 1012.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/boom-synth-drop.m4a",
+     "sha256": "1a19579f78c580e7477cf39b4ce2d079efc61918c1b4825bee84af672ab5cab9",
+     "bytes": 68204
+    }
+   }
+  },
+  "sfx/camera-shutter-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/jdaniel1999/sounds/376205/",
+    "author": "jdaniel1999",
+    "title": "Camera shutter.wav",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "camera",
+    "shutter",
+    "flash"
+   ],
+   "roles": [
+    "camera",
+    "transition"
+   ],
+   "intensity": 2,
+   "duration": 0.203,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 28.6,
+   "files": {
+    "main": {
+     "path": "sfx/v1/camera-shutter-1.m4a",
+     "sha256": "fa6e8edf0397bedccd735667af91bd0b8a7ab15587cd0913b03bdfeaaded5afe",
+     "bytes": 6385
+    }
+   }
+  },
+  "sfx/camera-shutter-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/Kodack/sounds/271010/",
+    "author": "Kodack",
+    "title": "Camera Shutter Click",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "camera",
+    "shutter",
+    "click"
+   ],
+   "roles": [
+    "camera"
+   ],
+   "intensity": 1,
+   "duration": 1.154,
+   "loudness": {
+    "lufs": -19.2,
+    "peak_db": -2.1
+   },
+   "attack_ms": 1068.6,
+   "files": {
+    "main": {
+     "path": "sfx/v1/camera-shutter-2.m4a",
+     "sha256": "9b7ef9fe8e2744ce88ea4d7f20ba41de1853c494991e933858e3a2dd4520fe27",
+     "bytes": 29242
+    }
+   }
+  },
+  "sfx/chip-lay-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chip-lay-2.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chip"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.227,
+   "loudness": {
+    "peak_db": -1.9
+   },
+   "attack_ms": 84.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chip-lay-2.m4a",
+     "sha256": "fb3c802396a13bca51d594d94a7962608790c24ca42b5dbbffc6dd239a201798",
+     "bytes": 6867
+    }
+   }
+  },
+  "sfx/chips-collide-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chips-collide-3.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chips"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.089,
+   "loudness": {
+    "peak_db": -1.9
+   },
+   "attack_ms": 13.3,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chips-collide-3.m4a",
+     "sha256": "0cfb8dc0259ddec0e18e7d10357e2dbfd670b895a061cbc28a96e49992acdad9",
+     "bytes": 3943
+    }
+   }
+  },
+  "sfx/chips-handle-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chips-handle-1.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chips"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.144,
+   "loudness": {
+    "peak_db": -1.3
+   },
+   "attack_ms": 12.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chips-handle-1.m4a",
+     "sha256": "ad2d6a82d8961fb992e394cdc13b6d48101269cd2d3e90047b840954f0b53b7b",
+     "bytes": 4918
+    }
+   }
+  },
+  "sfx/chips-handle-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chips-handle-3.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chips"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.227,
+   "loudness": {
+    "peak_db": -0.8
+   },
+   "attack_ms": 35.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chips-handle-3.m4a",
+     "sha256": "23ad17462275a05e974cc09871bc9cce7607c39146dc039a42e2c0b62f1aa5c3",
+     "bytes": 6949
+    }
+   }
+  },
+  "sfx/chips-stack-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chips-stack-3.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chips"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.354,
+   "loudness": {
+    "peak_db": -0.5
+   },
+   "attack_ms": 19.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chips-stack-3.m4a",
+     "sha256": "b097468c2df6b81ede3bd22e57bae57b89d860f4ef045f287cddee052f74a0b1",
+     "bytes": 9743
+    }
+   }
+  },
+  "sfx/chips-stack-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/casino-audio",
+    "author": "Kenney",
+    "title": "Casino Audio: chips-stack-4.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "chips",
+    "casino",
+    "chips"
+   ],
+   "roles": [
+    "money"
+   ],
+   "intensity": 1,
+   "duration": 0.118,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 12.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/chips-stack-4.m4a",
+     "sha256": "a868d40e671238a4b429fe2998b2cf45f8bd0cea6a68c8446a720a3a8c2b54a9",
+     "bytes": 4362
+    }
+   }
+  },
+  "sfx/ding-bell-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/5ro4/sounds/611113/",
+    "author": "5ro4",
+    "title": "bell ding 1.wav",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "ding",
+    "bell",
+    "cta"
+   ],
+   "roles": [
+    "emphasis",
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.185,
+   "loudness": {
+    "lufs": -14.9,
+    "peak_db": -1.0
+   },
+   "attack_ms": 26.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ding-bell-1.m4a",
+     "sha256": "fef77d7e597f2a7c14f085fb049adc5afd25bf45ddbf5b0a4404cf5620ed1431",
+     "bytes": 30129
+    }
+   }
+  },
+  "sfx/ding-bell-small": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/JohnsonBrandEditing/sounds/173932/",
+    "author": "JohnsonBrandEditing",
+    "title": "Ding Ding Small Bell (0.3-4 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "ding",
+    "bell",
+    "small"
+   ],
+   "roles": [
+    "emphasis",
+    "success"
+   ],
+   "intensity": 1,
+   "duration": 2.195,
+   "loudness": {
+    "lufs": -15.8,
+    "peak_db": -0.3
+   },
+   "attack_ms": 18.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ding-bell-small.m4a",
+     "sha256": "a9f55c359b7371029feadb1af9ccbc2bc7103ab3697bd42f96b310f8600f7dbf",
+     "bytes": 54463
+    }
+   }
+  },
+  "sfx/impact-bell-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactBell_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "bell",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 1.082,
+   "loudness": {
+    "lufs": -24.5,
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-bell-heavy-1.m4a",
+     "sha256": "92019cf547dfe2770f9623360f6db851bff3662eb18810593d27292b1bcd7700",
+     "bytes": 27282
+    }
+   }
+  },
+  "sfx/impact-bell-heavy-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactBell_heavy_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "bell",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.435,
+   "loudness": {
+    "lufs": -20.4,
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-bell-heavy-4.m4a",
+     "sha256": "f73d8d0851000115e69e2ac9d6d242724e547dab3235d4b7db9bfa580e09ee04",
+     "bytes": 11571
+    }
+   }
+  },
+  "sfx/impact-generic-light-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactGeneric_light_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "generic",
+    "light"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 1,
+   "duration": 0.155,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-generic-light-1.m4a",
+     "sha256": "1847a284d61b9234d701d554e409ab97f6e097440d7edc2282a6fdbeaac15775",
+     "bytes": 4655
+    }
+   }
+  },
+  "sfx/impact-generic-light-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactGeneric_light_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "generic",
+    "light"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 1,
+   "duration": 0.135,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-generic-light-4.m4a",
+     "sha256": "6d6eda0d094ea37508a6ddbab2832b1f053e5d5c99c5ecf8000099f955c93abc",
+     "bytes": 4287
+    }
+   }
+  },
+  "sfx/impact-glass-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactGlass_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "glass",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.238,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-glass-heavy-1.m4a",
+     "sha256": "d3de40f67756092a6f70a5c253def1b75a92b7adbc02d7534645c569adeb4696",
+     "bytes": 6887
+    }
+   }
+  },
+  "sfx/impact-glass-heavy-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactGlass_heavy_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "glass",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.244,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-glass-heavy-3.m4a",
+     "sha256": "4e904da647ae82114e57ae1d644a7e34aa87d5fcf1ae1c997e0f367acecbc617",
+     "bytes": 7066
+    }
+   }
+  },
+  "sfx/impact-metal-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactMetal_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "metal",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.165,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-metal-heavy-1.m4a",
+     "sha256": "059d373dc527b4aef2dc1f2501959a82773c1da88d35820e3a0a49a69aa1b5e2",
+     "bytes": 5348
+    }
+   }
+  },
+  "sfx/impact-metal-heavy-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactMetal_heavy_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "metal",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.204,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-metal-heavy-4.m4a",
+     "sha256": "5a7ff2e2f6ddbccec5b988180281aed25fe8ad21922d4913e4c479efef75f1ae",
+     "bytes": 6315
+    }
+   }
+  },
+  "sfx/impact-punch-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactPunch_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "punch",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.461,
+   "loudness": {
+    "lufs": -15.3,
+    "peak_db": -1.0
+   },
+   "attack_ms": 38.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-punch-heavy-1.m4a",
+     "sha256": "8c3452fe8f6a5d368af9332edeb342a157c0acfada4e514f41751fcea4778575",
+     "bytes": 12228
+    }
+   }
+  },
+  "sfx/impact-punch-heavy-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactPunch_heavy_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "punch",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.346,
+   "loudness": {
+    "peak_db": -0.8
+   },
+   "attack_ms": 27.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-punch-heavy-4.m4a",
+     "sha256": "b1855e8ea70fbf9d08512fcba9e6c2455e099e43bc3bd53e7ecb1f813b150c60",
+     "bytes": 9344
+    }
+   }
+  },
+  "sfx/impact-punch-medium-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactPunch_medium_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "punch",
+    "medium"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 2,
+   "duration": 0.247,
+   "loudness": {
+    "peak_db": -1.2
+   },
+   "attack_ms": 31.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-punch-medium-1.m4a",
+     "sha256": "e5ed08f7f233fa6fc662daeae9bde461b505f1b18cb23e7605af0d8f6de5c295",
+     "bytes": 7002
+    }
+   }
+  },
+  "sfx/impact-punch-medium-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactPunch_medium_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "punch",
+    "medium"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 2,
+   "duration": 0.303,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 40.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-punch-medium-3.m4a",
+     "sha256": "1de2321ad3afd991a8e8337b47057971eaed00d2ec7e662738aaedab05de4f3e",
+     "bytes": 8471
+    }
+   }
+  },
+  "sfx/impact-soft-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactSoft_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "soft",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.521,
+   "loudness": {
+    "lufs": -15.9,
+    "peak_db": -0.9
+   },
+   "attack_ms": 6.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-soft-heavy-1.m4a",
+     "sha256": "f6f85ace89b0fc7583657f2eb227a6b6b3c20bd294ddda89b8ff8a01df62f23d",
+     "bytes": 13455
+    }
+   }
+  },
+  "sfx/impact-soft-heavy-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactSoft_heavy_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "soft",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.569,
+   "loudness": {
+    "lufs": -18.2,
+    "peak_db": -0.9
+   },
+   "attack_ms": 7.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-soft-heavy-3.m4a",
+     "sha256": "c32e6fe97bcc05fb866803cd76d459d0845453b04b11879bd631fd99b5800359",
+     "bytes": 15098
+    }
+   }
+  },
+  "sfx/impact-soft-medium-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactSoft_medium_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "soft",
+    "medium"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 2,
+   "duration": 0.115,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.9,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-soft-medium-1.m4a",
+     "sha256": "8a094b461d2e477659d17fa027016e4dd136cb79525acb09997dcede1302142b",
+     "bytes": 3834
+    }
+   }
+  },
+  "sfx/impact-soft-medium-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactSoft_medium_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "soft",
+    "medium"
+   ],
+   "roles": [
+    "impact"
+   ],
+   "intensity": 2,
+   "duration": 0.132,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 6.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-soft-medium-3.m4a",
+     "sha256": "caf537a67585fc5a7d079d5ca1b86b129dff258ffad34c6c4b9c12d7bea222b8",
+     "bytes": 4237
+    }
+   }
+  },
+  "sfx/impact-wood-heavy-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactWood_heavy_000.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "wood",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.31,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-wood-heavy-1.m4a",
+     "sha256": "613ece4223f750a7016b6e1f3a624a88366843e45ea3e4d1cf58155c247c7ac5",
+     "bytes": 8921
+    }
+   }
+  },
+  "sfx/impact-wood-heavy-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactWood_heavy_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "wood",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.31,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-wood-heavy-2.m4a",
+     "sha256": "30cb4462c8e01acf3c766e2f9350b2062d030dd3c1cf0bea55c430040a605fd6",
+     "bytes": 8904
+    }
+   }
+  },
+  "sfx/impact-wood-heavy-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "author": "Kenney",
+    "title": "Impact Sounds: impactWood_heavy_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "impact",
+    "wood",
+    "heavy"
+   ],
+   "roles": [
+    "impact",
+    "emphasis"
+   ],
+   "intensity": 3,
+   "duration": 0.31,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 5.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/impact-wood-heavy-4.m4a",
+     "sha256": "171564b9aeb293eb0b838f920f3e6b087aeb519f2ab636f0508a3ac9e0aa1d34",
+     "bytes": 8891
+    }
+   }
+  },
+  "sfx/jingle-hit-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_HIT00.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "hit"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.257,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 131.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-hit-1.m4a",
+     "sha256": "ab1cd7b73207acb98620531e4309f17dd33e8162f8c367f34c169043b1bffe14",
+     "bytes": 7417
+    }
+   }
+  },
+  "sfx/jingle-hit-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_HIT01.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "hit"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.487,
+   "loudness": {
+    "lufs": -9.1,
+    "peak_db": -1.1
+   },
+   "attack_ms": 15.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-hit-2.m4a",
+     "sha256": "14de062d41f2d9d887623811e50cf620447c4e205da0d41598f971092cd7a57d",
+     "bytes": 12932
+    }
+   }
+  },
+  "sfx/jingle-hit-6": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_HIT05.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "hit"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.603,
+   "loudness": {
+    "lufs": -9.5,
+    "peak_db": -1.0
+   },
+   "attack_ms": 479.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-hit-6.m4a",
+     "sha256": "281a48e47c38bcfdd51941947e3bf5cd2443bc5022cbd434750d46886b6d0f52",
+     "bytes": 15787
+    }
+   }
+  },
+  "sfx/jingle-hit-7": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_HIT06.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "hit"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.486,
+   "loudness": {
+    "lufs": -9.3,
+    "peak_db": -1.0
+   },
+   "attack_ms": 16.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-hit-7.m4a",
+     "sha256": "03a0ab7b81838b7dca6d30c074648f0448813af52dd6261b3e7aa7a201f57b70",
+     "bytes": 13116
+    }
+   }
+  },
+  "sfx/jingle-nes-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_NES00.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "nes"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.704,
+   "loudness": {
+    "lufs": -10.0,
+    "peak_db": -2.3
+   },
+   "attack_ms": 272.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-nes-1.m4a",
+     "sha256": "9897707f6f3afdcc2b62fb2bf75c1dc7147ee5333270c26a855fbf9f96f5ea0d",
+     "bytes": 42472
+    }
+   }
+  },
+  "sfx/jingle-nes-10": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_NES09.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "nes"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.323,
+   "loudness": {
+    "peak_db": -0.8
+   },
+   "attack_ms": 40.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-nes-10.m4a",
+     "sha256": "ec7f930f97f3f71f84b85eab6b5e4984e18ed74b1afe80752c141cf69df79c3c",
+     "bytes": 9029
+    }
+   }
+  },
+  "sfx/jingle-nes-11": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_NES10.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "nes"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.323,
+   "loudness": {
+    "peak_db": -1.4
+   },
+   "attack_ms": 153.3,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-nes-11.m4a",
+     "sha256": "1aac386e201a0bab9b2b99f097be92c373f9269a7a1259f4436dcd79b6b93b4b",
+     "bytes": 9055
+    }
+   }
+  },
+  "sfx/jingle-nes-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_NES03.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "nes"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.552,
+   "loudness": {
+    "lufs": -8.0,
+    "peak_db": -1.2
+   },
+   "attack_ms": 151.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-nes-4.m4a",
+     "sha256": "9e0eab56e3863fbd05af75015fe2faf33035434c5d3f63315e485b0e65c1eec9",
+     "bytes": 14614
+    }
+   }
+  },
+  "sfx/jingle-nes-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_NES04.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "nes"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.555,
+   "loudness": {
+    "lufs": -6.1,
+    "peak_db": -0.8
+   },
+   "attack_ms": 282.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-nes-5.m4a",
+     "sha256": "54777ae166a5202654f232c297b64d93341bc7b60372beb8377d4f527c30d36f",
+     "bytes": 14699
+    }
+   }
+  },
+  "sfx/jingle-pizzi-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_PIZZI04.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "pizzi"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.558,
+   "loudness": {
+    "lufs": -11.5,
+    "peak_db": -1.0
+   },
+   "attack_ms": 129.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-pizzi-5.m4a",
+     "sha256": "0170f47109f692b4435d61f5f9c7dc2b505c9834b4fc62f99f6e9c5744ff16a7",
+     "bytes": 14595
+    }
+   }
+  },
+  "sfx/jingle-pizzi-6": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_PIZZI05.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "pizzi"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.531,
+   "loudness": {
+    "lufs": -8.8,
+    "peak_db": -0.9
+   },
+   "attack_ms": 217.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-pizzi-6.m4a",
+     "sha256": "307d4e2bda921820c5252dfabaeffad5dca9bd8a2f470816d52c40f8ce41a707",
+     "bytes": 14042
+    }
+   }
+  },
+  "sfx/jingle-pizzi-8": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_PIZZI07.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "pizzi"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.324,
+   "loudness": {
+    "lufs": -9.7,
+    "peak_db": -0.8
+   },
+   "attack_ms": 262.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-pizzi-8.m4a",
+     "sha256": "a64c56dec1788d54afe9694be47bbaa8e08a7b11d6ecdf6630d44d66baec911d",
+     "bytes": 32989
+    }
+   }
+  },
+  "sfx/jingle-sax-10": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_SAX09.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "sax"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.336,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 85.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-sax-10.m4a",
+     "sha256": "4b329e6172ed335405dd357bd7e6ca5a087ad87e31482c7b1018eb4fbd0e9312",
+     "bytes": 9227
+    }
+   }
+  },
+  "sfx/jingle-sax-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_SAX01.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "sax"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.802,
+   "loudness": {
+    "lufs": -7.4,
+    "peak_db": -1.0
+   },
+   "attack_ms": 686.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-sax-2.m4a",
+     "sha256": "dd2ac29ee07ce37727aea858a503bacd8f025fae1981151f2bacecf7683d0672",
+     "bytes": 20572
+    }
+   }
+  },
+  "sfx/jingle-sax-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_SAX02.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "sax"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.785,
+   "loudness": {
+    "lufs": -6.6,
+    "peak_db": -1.0
+   },
+   "attack_ms": 92.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-sax-3.m4a",
+     "sha256": "b984ced96f92993698628976850c98db4fd1e420fa7cd49e2e32f16a148156ba",
+     "bytes": 20370
+    }
+   }
+  },
+  "sfx/jingle-sax-8": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_SAX07.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "sax"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.705,
+   "loudness": {
+    "lufs": -7.7,
+    "peak_db": -1.0
+   },
+   "attack_ms": 69.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-sax-8.m4a",
+     "sha256": "dda3f91a184e8f0a5d0dd3a912f873665e4d7133d157ed72ea0cd7c274a7f150",
+     "bytes": 42328
+    }
+   }
+  },
+  "sfx/jingle-sax-9": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_SAX08.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "sax"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.325,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 188.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-sax-9.m4a",
+     "sha256": "a23bdb4ea1c24c93113c81dbedb9883cc0a689537a107125bb4464e31cf8acfa",
+     "bytes": 9070
+    }
+   }
+  },
+  "sfx/jingle-steel-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_STEEL00.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "steel"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 0.876,
+   "loudness": {
+    "lufs": -14.1,
+    "peak_db": -1.0
+   },
+   "attack_ms": 130.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-steel-1.m4a",
+     "sha256": "dc2a7f56dbfd67cacc082ba451cbb5da7da8e004dd41dbf3089911a6d5b2ce30",
+     "bytes": 22295
+    }
+   }
+  },
+  "sfx/jingle-steel-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_STEEL01.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "steel"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.369,
+   "loudness": {
+    "lufs": -11.6,
+    "peak_db": -1.0
+   },
+   "attack_ms": 358.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-steel-2.m4a",
+     "sha256": "5e30ea0dc0c9d8d2d6a60cfbdd49112b865bd5f05e54d9eb66899aed729b4121",
+     "bytes": 34276
+    }
+   }
+  },
+  "sfx/jingle-steel-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/music-jingles",
+    "author": "Kenney",
+    "title": "Music Jingles: jingles_STEEL02.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "jingle",
+    "steel"
+   ],
+   "roles": [
+    "success"
+   ],
+   "intensity": 2,
+   "duration": 1.387,
+   "loudness": {
+    "lufs": -11.8,
+    "peak_db": -1.0
+   },
+   "attack_ms": 256.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/jingle-steel-3.m4a",
+     "sha256": "7c33d2f0b3a0de5535b4e6946f4544900b73602e764753835fa48772f032fa9c",
+     "bytes": 34672
+    }
+   }
+  },
+  "sfx/pop-mouth-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/fleurescence/sounds/573152/",
+    "author": "fleurescence",
+    "title": "Mouth pop",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "pop",
+    "mouth"
+   ],
+   "roles": [
+    "text-in"
+   ],
+   "aliases": [
+    "pop"
+   ],
+   "intensity": 1,
+   "duration": 0.143,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 9.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/pop-mouth-1.m4a",
+     "sha256": "0969e8bdee840334f80b97503f176b15f6f3757433d6c23a095546b3c9852506",
+     "bytes": 4650
+    }
+   }
+  },
+  "sfx/pop-mouth-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/qubodup/sounds/188797/",
+    "author": "qubodup",
+    "title": "Mouth Pop (2.15-2.38 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "pop",
+    "mouth"
+   ],
+   "roles": [
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.073,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 24.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/pop-mouth-2.m4a",
+     "sha256": "6670cbc7ab16e51cbdc7db21cfe818fc82761aac1d7c45cd72519cf8dde0c0c9",
+     "bytes": 2846
+    }
+   }
+  },
+  "sfx/pop-tiny": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://opengameart.org/content/pop",
+    "author": "0f9ran",
+    "title": "pop!",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "pop",
+    "tiny"
+   ],
+   "roles": [
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.062,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 30.9,
+   "files": {
+    "main": {
+     "path": "sfx/v1/pop-tiny.m4a",
+     "sha256": "d52c8c5959b5945ce9e11b235eab02d2e09f3d506e8811cc2784216c5c147346",
+     "bytes": 2758
+    }
+   }
+  },
+  "sfx/riser-metal": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/HenryRichard/sounds/451653/",
+    "author": "HenryRichard",
+    "title": "Metallic Riser.wav",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "riser",
+    "metallic"
+   ],
+   "roles": [
+    "riser",
+    "reveal"
+   ],
+   "intensity": 2,
+   "duration": 5.753,
+   "loudness": {
+    "lufs": -14.0,
+    "peak_db": -0.8
+   },
+   "attack_ms": 5694.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/riser-metal.m4a",
+     "sha256": "5acbd6494dfc292e3a9ab684b9ce1eb05aef5599fa961db6c4dece18182235a2",
+     "bytes": 140657
+    }
+   }
+  },
+  "sfx/riser-metal-short": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/HenryRichard/sounds/451653/",
+    "author": "HenryRichard",
+    "title": "Metallic Riser.wav (6.5-7.78 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "riser",
+    "metallic",
+    "short"
+   ],
+   "roles": [
+    "riser",
+    "reveal"
+   ],
+   "intensity": 2,
+   "duration": 1.275,
+   "loudness": {
+    "lufs": -11.4,
+    "peak_db": -1.1
+   },
+   "attack_ms": 1216.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/riser-metal-short.m4a",
+     "sha256": "039692471a1a8e319eb9ca2d4b57b054f206ed21d0922c095d366d0ae1b12916",
+     "bytes": 32201
+    }
+   }
+  },
+  "sfx/riser-simple": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/SoundEffectsForAll/sounds/840719/",
+    "author": "SoundEffectsForAll",
+    "title": "Simple Riser",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "riser"
+   ],
+   "roles": [
+    "riser"
+   ],
+   "intensity": 2,
+   "duration": 2.382,
+   "loudness": {
+    "lufs": -15.6,
+    "peak_db": -1.1
+   },
+   "attack_ms": 2213.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/riser-simple.m4a",
+     "sha256": "73c834df57af19b97fa3a1be6dfa178e2d30762ccecb376f71632c348bdca0cc",
+     "bytes": 58336
+    }
+   }
+  },
+  "sfx/typing-mech": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/stu556/sounds/450282/",
+    "author": "stu556",
+    "title": "Mechanical Keyboard Typing (Treble Version) (0.1-3.6 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "typing",
+    "keyboard",
+    "mechanical"
+   ],
+   "roles": [
+    "text-in",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 3.069,
+   "loudness": {
+    "lufs": -27.5,
+    "peak_db": -1.3
+   },
+   "attack_ms": 1339.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/typing-mech.m4a",
+     "sha256": "40bbf6836db8e479a1af8afb35209246ca889ec846c809670adebdc7e7b0ecc2",
+     "bytes": 89711
+    }
+   }
+  },
+  "sfx/typing-mech-short": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/stu556/sounds/450282/",
+    "author": "stu556",
+    "title": "Mechanical Keyboard Typing (Treble Version) (6.1-7.6 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "typing",
+    "keyboard",
+    "mechanical",
+    "short"
+   ],
+   "roles": [
+    "text-in",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 1.109,
+   "loudness": {
+    "lufs": -26.3,
+    "peak_db": -1.1
+   },
+   "attack_ms": 186.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/typing-mech-short.m4a",
+     "sha256": "ba4fcd307de149894207d9221f0b9a1f3eec58c1523af3c41496d25678a54935",
+     "bytes": 36479
+    }
+   }
+  },
+  "sfx/typing-soft": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/SamsterBirdies/sounds/489424/",
+    "author": "SamsterBirdies",
+    "title": "Typing on a keyboard (0-3.9 s)",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "typing",
+    "keyboard"
+   ],
+   "roles": [
+    "text-in",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 3.64,
+   "loudness": {
+    "lufs": -21.8,
+    "peak_db": -1.2
+   },
+   "attack_ms": 2380.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/typing-soft.m4a",
+     "sha256": "da7a051b7d27177f77bceb3c70dace63e6d8723a349e37b757ac4581326af4f1",
+     "bytes": 89195
+    }
+   }
+  },
+  "sfx/ui-back-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: back_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "back",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.061,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-back-1.m4a",
+     "sha256": "6d9e429de2114b5d8c52c14504605bacc52e8aa33bc76a436d1356e282ebeb11",
+     "bytes": 2755
+    }
+   }
+  },
+  "sfx/ui-back-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: back_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "back",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.075,
+   "loudness": {
+    "peak_db": -1.5
+   },
+   "attack_ms": 9.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-back-3.m4a",
+     "sha256": "ae970bad570cea0991f9a6925ee479dee859b9503a4ab31c46bbbec10323d251",
+     "bytes": 3012
+    }
+   }
+  },
+  "sfx/ui-bong-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: bong_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "bong",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "aliases": [
+    "notification"
+   ],
+   "intensity": 1,
+   "duration": 0.12,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.6,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-bong-1.m4a",
+     "sha256": "c099a8fefbe4f19fd6bf967290c858fdf9b9784a179be60737578b8e4cdc3998",
+     "bytes": 3964
+    }
+   }
+  },
+  "sfx/ui-click-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: click_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "click",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "aliases": [
+    "click-soft",
+    "click"
+   ],
+   "intensity": 1,
+   "duration": 0.007,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-click-3.m4a",
+     "sha256": "5300ffc15a62884376dbbf42b0ebc9042288370be5dc0aa52d0b838956f12152",
+     "bytes": 1721
+    }
+   }
+  },
+  "sfx/ui-close-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: close_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "close",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.148,
+   "loudness": {
+    "peak_db": -1.7
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-close-1.m4a",
+     "sha256": "fd907658caf7cf9927bf98ae69a9a470cc711878e83a65d9da90141012904d7e",
+     "bytes": 4733
+    }
+   }
+  },
+  "sfx/ui-close-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: close_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "close",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.314,
+   "loudness": {
+    "peak_db": -0.2
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-close-3.m4a",
+     "sha256": "26e0a1c9a4f7d5c19c468401cfbeadde5e314e9a08e5430bb88ecf39413d1fe3",
+     "bytes": 8730
+    }
+   }
+  },
+  "sfx/ui-confirmation-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: confirmation_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "confirmation",
+    "interface"
+   ],
+   "roles": [
+    "success",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.29,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-confirmation-1.m4a",
+     "sha256": "3d3053a79bdb49828fe2487460d2a4d4a254e8bec1832200bfe4951649701e80",
+     "bytes": 8290
+    }
+   }
+  },
+  "sfx/ui-confirmation-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: confirmation_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "confirmation",
+    "interface"
+   ],
+   "roles": [
+    "success",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.322,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-confirmation-3.m4a",
+     "sha256": "6f1005450176283bf83330bda402e9c5a6e0d6cc270a2e85cef2942fea089b17",
+     "bytes": 9196
+    }
+   }
+  },
+  "sfx/ui-drop-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: drop_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "drop",
+    "interface"
+   ],
+   "roles": [
+    "ui",
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.121,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-drop-1.m4a",
+     "sha256": "99770885e92a7cd857e8137b6608dd1b1145126b970d0d829c1fc6cc91306fb8",
+     "bytes": 3992
+    }
+   }
+  },
+  "sfx/ui-drop-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: drop_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "drop",
+    "interface"
+   ],
+   "roles": [
+    "ui",
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.188,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-drop-2.m4a",
+     "sha256": "af95a8902ebeb6c2e5e838bad9e75878dbbcd15013c0a488ea4172e9bfcca940",
+     "bytes": 5873
+    }
+   }
+  },
+  "sfx/ui-drop-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: drop_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "drop",
+    "interface"
+   ],
+   "roles": [
+    "ui",
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.188,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-drop-3.m4a",
+     "sha256": "565c18ca91a7c4cb973f4b425aad05c4fa2f2180e4ee2b050e4c859c1dfd94d9",
+     "bytes": 5881
+    }
+   }
+  },
+  "sfx/ui-drop-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: drop_004.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "drop",
+    "interface"
+   ],
+   "roles": [
+    "ui",
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.146,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-drop-4.m4a",
+     "sha256": "82a38e03bd193ae6ea692318f1b8042c2e2008fe292217e9afa6a66934b72f51",
+     "bytes": 4857
+    }
+   }
+  },
+  "sfx/ui-error-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: error_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "error",
+    "interface"
+   ],
+   "roles": [
+    "fail",
+    "ui"
+   ],
+   "aliases": [
+    "error"
+   ],
+   "intensity": 1,
+   "duration": 0.165,
+   "loudness": {
+    "peak_db": -1.4
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-error-2.m4a",
+     "sha256": "ee7ea67fb6853dd4b3ec7dc9ad43c8f7d85ebf62242e74c996fa8626fd6be548",
+     "bytes": 5192
+    }
+   }
+  },
+  "sfx/ui-error-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: error_005.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "error",
+    "interface"
+   ],
+   "roles": [
+    "fail",
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.169,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 20.9,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-error-5.m4a",
+     "sha256": "d63b32774b392a5f79527f8449b97e6898de77e806d3cdd40c81556cefb86b87",
+     "bytes": 5383
+    }
+   }
+  },
+  "sfx/ui-glass-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: glass_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "glass",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.113,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-glass-2.m4a",
+     "sha256": "eb735bd07d9c59d16eec22233000e12dbe1dfa40c57eb58206e191243e0599f1",
+     "bytes": 3811
+    }
+   }
+  },
+  "sfx/ui-glass-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: glass_004.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "glass",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.622,
+   "loudness": {
+    "lufs": -12.4,
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-glass-4.m4a",
+     "sha256": "4d17a79c490676b06fde73ff53ad35fbd63f5d03aba1792e87301eb3454daa39",
+     "bytes": 16287
+    }
+   }
+  },
+  "sfx/ui-glitch-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: glitch_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "glitch",
+    "interface"
+   ],
+   "roles": [
+    "transition",
+    "emphasis"
+   ],
+   "aliases": [
+    "glitch-1"
+   ],
+   "intensity": 1,
+   "duration": 0.011,
+   "loudness": {
+    "peak_db": -1.5
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-glitch-3.m4a",
+     "sha256": "a2bfa6b7214fc30c4048a0e66e07d6e7eb520dbbe6618adc903d006c3a44ad2b",
+     "bytes": 1698
+    }
+   }
+  },
+  "sfx/ui-glitch-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: glitch_004.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "glitch",
+    "interface"
+   ],
+   "roles": [
+    "transition",
+    "emphasis"
+   ],
+   "aliases": [
+    "glitch-2"
+   ],
+   "intensity": 1,
+   "duration": 0.02,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 10.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-glitch-4.m4a",
+     "sha256": "a05e4cedce657cf92f7a1747625a1ccbe27df657374d2afa1856f87a8863ca7b",
+     "bytes": 1761
+    }
+   }
+  },
+  "sfx/ui-maximize-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: maximize_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "maximize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.258,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 252.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-maximize-1.m4a",
+     "sha256": "be0e681bb79d029a5c8c0ceb621a33e723f6d238dd79d50f1b1edcf4f5319bb4",
+     "bytes": 7597
+    }
+   }
+  },
+  "sfx/ui-maximize-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: maximize_005.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "maximize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.508,
+   "loudness": {
+    "lufs": -12.1,
+    "peak_db": -0.8
+   },
+   "attack_ms": 460.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-maximize-5.m4a",
+     "sha256": "aa4de19359ea52ceeba42a5adb7e36de36db32a57f045654702f33928c503138",
+     "bytes": 13692
+    }
+   }
+  },
+  "sfx/ui-maximize-6": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: maximize_006.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "maximize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.38,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 64.9,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-maximize-6.m4a",
+     "sha256": "473792a2e851a1279ab9a169d5d9113b472d5e9f84e68e8fbb5a6617e5acdb8a",
+     "bytes": 10161
+    }
+   }
+  },
+  "sfx/ui-minimize-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: minimize_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "minimize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.258,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 5.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-minimize-1.m4a",
+     "sha256": "4759751aa50d107990c2e32fc6e67b6c23a9266aef4c69cd30bf12e41243bce8",
+     "bytes": 7418
+    }
+   }
+  },
+  "sfx/ui-minimize-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: minimize_005.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "minimize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.523,
+   "loudness": {
+    "lufs": -12.9,
+    "peak_db": -1.3
+   },
+   "attack_ms": 47.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-minimize-5.m4a",
+     "sha256": "a76846aececffa912782f11766a0a4c2c28e4e59de232c2653dcdf814b87921b",
+     "bytes": 13971
+    }
+   }
+  },
+  "sfx/ui-minimize-6": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: minimize_006.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "minimize",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.369,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 304.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-minimize-6.m4a",
+     "sha256": "528c2d0e490c1412586916f09cded1da1cde4df91d6baab130f0026b1af33680",
+     "bytes": 9977
+    }
+   }
+  },
+  "sfx/ui-open-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: open_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "open",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.31,
+   "loudness": {
+    "peak_db": -1.5
+   },
+   "attack_ms": 305.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-open-2.m4a",
+     "sha256": "6447021c6e12f5eb88cc292a8c227ddda96a5a5cafc3f82db7c7e5f21b5c0d98",
+     "bytes": 9026
+    }
+   }
+  },
+  "sfx/ui-open-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: open_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "open",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.312,
+   "loudness": {
+    "peak_db": -0.1
+   },
+   "attack_ms": 306.9,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-open-3.m4a",
+     "sha256": "a286227a82ffc0a972be8d715f506fe08924eb60bcb8afd6f95b97b632ac03ff",
+     "bytes": 9018
+    }
+   }
+  },
+  "sfx/ui-pluck-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: pluck_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "pluck",
+    "interface"
+   ],
+   "roles": [
+    "ui",
+    "text-in"
+   ],
+   "intensity": 1,
+   "duration": 0.092,
+   "loudness": {
+    "peak_db": -0.8
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-pluck-1.m4a",
+     "sha256": "ad248b5d882fc1f9a4dc97efe971393f3d342ea9d493e22c1ae7ce91c362d269",
+     "bytes": 3880
+    }
+   }
+  },
+  "sfx/ui-question-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: question_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "question",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.491,
+   "loudness": {
+    "lufs": -7.0,
+    "peak_db": -0.9
+   },
+   "attack_ms": 165.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-question-1.m4a",
+     "sha256": "2e197db304f8367a91adc0d4fd434bd8bee171ecfd449f3698ef6d5576dd9b2c",
+     "bytes": 13048
+    }
+   }
+  },
+  "sfx/ui-question-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: question_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "question",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.329,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 50.2,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-question-3.m4a",
+     "sha256": "cd516192ebfb2bfe98c24dd81fd4324a2edaac6912f2d23648be131d54d60eea",
+     "bytes": 9458
+    }
+   }
+  },
+  "sfx/ui-scratch-3": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: scratch_003.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "scratch",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.123,
+   "loudness": {
+    "peak_db": -2.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-scratch-3.m4a",
+     "sha256": "65cb5c5c5a7cb66e820cd12aca7205b57b32028ad3114e3b07aab94f7d1a4fbd",
+     "bytes": 4254
+    }
+   }
+  },
+  "sfx/ui-scratch-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: scratch_004.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "scratch",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.306,
+   "loudness": {
+    "peak_db": -1.4
+   },
+   "attack_ms": 24.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-scratch-4.m4a",
+     "sha256": "abc7393bf4ff898ff417b808660f4572b9d9dcce354239e54d3e41c2bb4cbf53",
+     "bytes": 8964
+    }
+   }
+  },
+  "sfx/ui-scroll-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: scroll_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "scroll",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 1.0,
+   "loudness": {
+    "lufs": -19.8,
+    "peak_db": -1.0
+   },
+   "attack_ms": 650.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-scroll-2.m4a",
+     "sha256": "87fc926c92efc1cbccc23406f569d4b005588b3405ff18c1e830810c517def0d",
+     "bytes": 25550
+    }
+   }
+  },
+  "sfx/ui-scroll-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: scroll_005.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "scroll",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.98,
+   "loudness": {
+    "lufs": -12.3,
+    "peak_db": -0.6
+   },
+   "attack_ms": 805.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-scroll-5.m4a",
+     "sha256": "7d9cf0e4fa7af7b4287fa21f50a5dff5ca5d825c78eaeaf957c5ffc68d9134b6",
+     "bytes": 20755
+    }
+   }
+  },
+  "sfx/ui-select-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: select_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "select",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.04,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 5.1,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-select-1.m4a",
+     "sha256": "7455e2e359c588e3b13a6998e679f24173858199e932847e714a6f43b9a8b2fc",
+     "bytes": 2201
+    }
+   }
+  },
+  "sfx/ui-select-7": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: select_007.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "select",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.059,
+   "loudness": {
+    "peak_db": -1.1
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-select-7.m4a",
+     "sha256": "5a23e29c7d555758f567cac2913da1b4bacf257614c9ccb3c2b5c1bf3e8d055f",
+     "bytes": 2410
+    }
+   }
+  },
+  "sfx/ui-switch-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: switch_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "switch",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.146,
+   "loudness": {
+    "peak_db": -1.0
+   },
+   "attack_ms": 112.4,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-switch-1.m4a",
+     "sha256": "9cbffc659c350b74f3c9f2cc0e24dc406aad3194170c203eb96523147c63cb5a",
+     "bytes": 4483
+    }
+   }
+  },
+  "sfx/ui-switch-5": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: switch_005.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "switch",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.158,
+   "loudness": {
+    "peak_db": -0.9
+   },
+   "attack_ms": 7.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-switch-5.m4a",
+     "sha256": "53a4d57efd6b88c4b9f190307c4137383abc2c2dfec6962dcde0616ba67790f8",
+     "bytes": 4847
+    }
+   }
+  },
+  "sfx/ui-tick-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: tick_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "tick",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.02,
+   "loudness": {
+    "peak_db": -4.0
+   },
+   "attack_ms": 5.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-tick-2.m4a",
+     "sha256": "12e52aa88f73ac2863580ae9ee531230547f865b2ac9ac47b20a491951508801",
+     "bytes": 1765
+    }
+   }
+  },
+  "sfx/ui-tick-4": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: tick_004.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "tick",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.055,
+   "loudness": {
+    "peak_db": -0.8
+   },
+   "attack_ms": 47.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-tick-4.m4a",
+     "sha256": "9292be4e945732980e64e2eb56832b2f4b21535c3247481ca133596c287fc9b8",
+     "bytes": 2572
+    }
+   }
+  },
+  "sfx/ui-toggle-1": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: toggle_001.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "toggle",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.114,
+   "loudness": {
+    "peak_db": -1.5
+   },
+   "attack_ms": 5.5,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-toggle-1.m4a",
+     "sha256": "5b78caf2eb1769908265edbd17bc8629803e53c822c01643c2ba483462949fd7",
+     "bytes": 3775
+    }
+   }
+  },
+  "sfx/ui-toggle-2": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "author": "Kenney",
+    "title": "Interface Sounds: toggle_002.ogg",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "toggle",
+    "interface"
+   ],
+   "roles": [
+    "ui"
+   ],
+   "intensity": 1,
+   "duration": 0.112,
+   "loudness": {
+    "peak_db": -1.4
+   },
+   "attack_ms": 9.0,
+   "files": {
+    "main": {
+     "path": "sfx/v1/ui-toggle-2.m4a",
+     "sha256": "157d72afb67005b070a40934a5369fdc877d0e8a46fceb4fe966c9b52ad35977",
+     "bytes": 3868
+    }
+   }
+  },
+  "sfx/whoosh-mid": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/DJT4NN3R/sounds/449996/",
+    "author": "DJT4NN3R",
+    "title": "whoosh_short_mid.wav",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "whoosh",
+    "air"
+   ],
+   "roles": [
+    "transition"
+   ],
+   "aliases": [
+    "whoosh-short",
+    "whoosh"
+   ],
+   "intensity": 2,
+   "duration": 1.066,
+   "loudness": {
+    "lufs": -19.0,
+    "peak_db": -1.2
+   },
+   "attack_ms": 139.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/whoosh-mid.m4a",
+     "sha256": "08335409325a8f179b7069d6a0895b4cef02fb7124adec4f8f675916d8cb8451",
+     "bytes": 27613
+    }
+   }
+  },
+  "sfx/whoosh-quick": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/florianreichelt/sounds/683101/",
+    "author": "florianreichelt",
+    "title": "quick woosh",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "whoosh",
+    "quick",
+    "swish"
+   ],
+   "roles": [
+    "transition"
+   ],
+   "intensity": 1,
+   "duration": 0.126,
+   "loudness": {
+    "peak_db": -1.2
+   },
+   "attack_ms": 33.8,
+   "files": {
+    "main": {
+     "path": "sfx/v1/whoosh-quick.m4a",
+     "sha256": "5c79a93765c228721bd1b3b79448f3171f256fb3f24ed7cb5b1dfcde21d74963",
+     "bytes": 3714
+    }
+   }
+  },
+  "sfx/whoosh-whip-zoom": {
+   "type": "sfx",
+   "pack": "sfx/v1",
+   "license": {
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": {
+    "url": "https://freesound.org/people/BennettFilmTeacher/sounds/486234/",
+    "author": "BennettFilmTeacher",
+    "title": "Whoosh For Whip Zoom",
+    "retrieved": "2026-12-01"
+   },
+   "attribution": null,
+   "tags": [
+    "whoosh",
+    "whip",
+    "zoom"
+   ],
+   "roles": [
+    "transition"
+   ],
+   "intensity": 3,
+   "duration": 2.131,
+   "loudness": {
+    "lufs": -15.7,
+    "peak_db": -0.9
+   },
+   "attack_ms": 49.7,
+   "files": {
+    "main": {
+     "path": "sfx/v1/whoosh-whip-zoom.m4a",
+     "sha256": "27b9cc42c8fabc920df8ac51a8999ac7c4ebbe1a02e1a2c7aa0cd4891351726f",
+     "bytes": 52693
+    }
+   }
+  }
+ }
+}
