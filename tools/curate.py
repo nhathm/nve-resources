@@ -14,9 +14,10 @@ already lists is closed: new or fixed assets go into the next one (sfx/v2), neve
 
 `build` per type:
     sfx   trim silence at both ends, peak to -1 dBFS, 48 kHz stereo AAC .m4a; measures duration, loudness, attack_ms
-    bgm   loudness to -14 LUFS (true peak -1), 48 kHz stereo AAC .m4a; measures duration, loudness
+    bgm   loudness to -14 LUFS (true peak -1), 48 kHz stereo AAC 128k .m4a; measures duration, loudness, bpm
+          (when --bpm was not given)
     font  copies the .ttf files of a folder; refuses a family without full Vietnamese coverage (needs fontTools)
-    emoji copies a Lottie JSON after checking it parses as one
+    emoji copies a Lottie JSON after checking it parses as one (id = codepoint; --name from the emoji's tag)
 Then writes assets/catalog/v<N+1>.json (all earlier assets + the new ones), validates it against
 schema/nve.assets-1.schema.json, regenerates LICENSES.md and prints the hash to pin in nve's resources.json.
 Needs ffmpeg/ffprobe on PATH for audio, numpy for attack_ms, jsonschema for validation.
@@ -151,9 +152,11 @@ def cmd_add(a: argparse.Namespace) -> None:
         val = getattr(a, key)
         if val:
             meta["aliases" if key == "alias" else key] = [x.strip() for x in val.split(",") if x.strip()]
-    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy"):
+    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy", "bpm", "name"):
         if getattr(a, key, None) is not None:
             meta[key] = getattr(a, key)
+    if a.type == "bgm":
+        meta["loopable"], meta["vocals"] = a.loopable, a.vocals
     (INBOX / f"{a.type}--{a.id}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"queued {aid} ({dest.name}); run: python3 tools/curate.py build --pack {'fonts' if a.type == 'font' else a.type}/vN")
 
@@ -217,8 +220,9 @@ def _audio(src: Path, dst: Path, kind: str, clip: list[float] | None = None) -> 
         run(["ffmpeg", "-y", "-v", "error", *cut, "-i", str(src), *(["-af", fade.rstrip(",")] if fade else []),
              "-ar", "48000", "-ac", "2", str(tmp)])
         af = "loudnorm=I=-14:TP=-1:LRA=11"
+    rate = "192k" if kind == "sfx" else "128k"   # music sits under a voice: 128k AAC is transparent enough there
     enc = lambda f: run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f, "-ar", "48000", "-ac", "2",
-                         "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", str(dst)])
+                         "-c:a", "aac", "-b:a", rate, "-map_metadata", "-1", str(dst)])
     enc(af)
     if kind == "sfx":   # AAC can overshoot bright transients (a bell went from -1 to 0 dBFS): lower the gain
         for _ in range(4):
@@ -263,7 +267,9 @@ def cmd_build(a: argparse.Namespace) -> None:
     typ = m.group(1)
     if pack in closed_packs():
         die(f"{pack} is listed by a published catalog: it is closed, use the next version")
-    items = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(INBOX.glob(f"{typ}--*.json"))]
+    # queue entries are <type>--<id>.json; the downloads beside them are <type>--<id>--<name> (a Lottie is .json too)
+    items = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(INBOX.glob(f"{typ}--*.json"))
+             if p.name.count("--") == 1]
     if not items:
         die(f"nothing in tools/.inbox for type {typ}")
     cat = latest()
@@ -273,7 +279,8 @@ def cmd_build(a: argparse.Namespace) -> None:
         src = INBOX / it["input"]
         entry = {"type": typ, "pack": pack, "license": it["license"], "source": it["source"],
                  "attribution": it["attribution"]}
-        for k in ("tags", "roles", "mood", "aliases", "intensity", "tempo", "energy", "role", "codepoint"):
+        for k in ("tags", "roles", "mood", "aliases", "intensity", "tempo", "energy", "role", "codepoint", "bpm",
+                  "loopable", "vocals", "name"):
             if k in it:
                 entry[k] = it[k]
         if typ in ("sfx", "bgm"):
@@ -287,6 +294,8 @@ def cmd_build(a: argparse.Namespace) -> None:
                 entry["attack_ms"] = _attack_ms(dst)
             if typ == "bgm":
                 entry["title"] = it["source"].get("title", it["id"])
+                if "bpm" not in entry:
+                    entry["bpm"] = _bpm(dst)
         elif typ == "font":
             family = it.get("family") or die(f"{aid}: --family is required for a font")
             files = _font(src, ASSETS / pack / family.replace(" ", ""), family)
@@ -371,6 +380,31 @@ def cmd_check(_: argparse.Namespace) -> None:
     print(f"ok: {len(n)} catalog version(s), {len(referenced)} file(s)")
 
 
+def _bpm(p: Path) -> float:
+    """Tempo estimate for music without a published bpm: autocorrelation of the spectral-flux onset envelope,
+    60-190 bpm, weighted towards 120 (the usual octave-error guard). Rounded to 1 bpm. Checked on 23 incompetech
+    pieces with a published bpm: 15 within 3 bpm, most misses an octave off on slow, sparse pieces; so pass
+    --bpm when the source publishes one."""
+    import numpy as np
+    sr, n, hop = 22050, 1024, 512
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32)
+    frames = (len(x) - n) // hop
+    if frames < 64:
+        return 0.0
+    idx = np.arange(n)[None, :] + hop * np.arange(frames)[:, None]
+    mag = np.log1p(np.abs(np.fft.rfft(x[idx] * np.hanning(n), axis=1)))
+    flux = np.maximum(np.diff(mag, axis=0), 0).sum(axis=1)
+    flux -= flux.mean()
+    ac = np.correlate(flux, flux, mode="full")[len(flux) - 1:]
+    fps = sr / hop
+    lags = np.arange(int(fps * 60 / 190), int(fps * 60 / 60) + 1)
+    bpms = 60 * fps / lags
+    score = ac[lags] * np.exp(-0.5 * (np.log2(bpms / 120) / 0.5) ** 2)
+    return float(round(bpms[int(np.argmax(score))]))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -394,6 +428,10 @@ def main() -> None:
     p.add_argument("--role", choices=["title", "caption", "fun", "elegant", "handwritten"])
     p.add_argument("--codepoint")
     p.add_argument("--clip", help="START-END seconds: keep only this part (sfx/bgm)")
+    p.add_argument("--bpm", type=float, help="bgm: published tempo; measured at build when absent")
+    p.add_argument("--loopable", action="store_true", help="bgm: the file loops seamlessly")
+    p.add_argument("--vocals", action="store_true", help="bgm: has sung or spoken vocals")
+    p.add_argument("--name", help="emoji: short name, e.g. joy")
     p = sub.add_parser("build")
     p.add_argument("--pack", required=True)
     sub.add_parser("check")
