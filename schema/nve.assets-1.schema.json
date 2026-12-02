@@ -75,6 +75,8 @@
                                                       "reveal", "comedy", "ambience", "money", "success", "fail",
                                                       "camera"]}},
         "intensity": {"enum": [1, 2, 3]},
+        "concept": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$",
+                    "description": "sfx: concept id of nve's SFX library (docs/sfx-library), e.g. whoosh, pop, boom"},
 
         "bpm": {"type": ["number", "null"]},
         "tempo": {"enum": ["slow", "medium", "medium-fast", "fast"]},

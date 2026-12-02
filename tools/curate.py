@@ -9,6 +9,7 @@
     python3 tools/curate.py check                    # what CI runs: schema, hashes, licences, stray files
     python3 tools/curate.py meta --file changes.json # new catalog with curated fields changed, files untouched
     python3 tools/curate.py meta --noto-api <api.json or URL>   # emoji category + tags from Noto's api.json
+    python3 tools/curate.py meta --sfx-library <nve>/docs/sfx-library/sfx-library.json   # sfx concept
     python3 tools/curate.py add <file> --replace ...  # a fixed file for a published id, built into the next pack
 
 Rules (ADR 047): only licences in tools/repo.json enter git; every asset records its source, and CC BY ones their
@@ -159,7 +160,7 @@ def cmd_add(a: argparse.Namespace) -> None:
         val = getattr(a, key)
         if val:
             meta["aliases" if key == "alias" else key] = [x.strip() for x in val.split(",") if x.strip()]
-    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy", "bpm", "name", "category"):
+    for key in ("intensity", "tempo", "family", "codepoint", "role", "energy", "bpm", "name", "category", "concept"):
         if getattr(a, key, None) is not None:
             meta[key] = getattr(a, key)
     if a.type == "bgm" and not a.replace:
@@ -320,7 +321,7 @@ def cmd_build(a: argparse.Namespace) -> None:
             entry = {**old, **{k: v for k, v in entry.items() if k != "source"}, "pack": pack,
                      "source": {**old["source"], **{k: v for k, v in it["source"].items() if k != "retrieved"}}}
         for k in ("tags", "roles", "mood", "aliases", "intensity", "tempo", "energy", "role", "codepoint", "bpm",
-                  "loopable", "vocals", "name", "category"):
+                  "loopable", "vocals", "name", "category", "concept"):
             if k in it:
                 entry[k] = it[k]
         if typ in ("sfx", "bgm"):
@@ -363,7 +364,7 @@ def cmd_build(a: argparse.Namespace) -> None:
 
 MEASURED = ("files", "duration", "loudness", "attack_ms")   # build measures these again for a replaced file
 EDITABLE = {"title", "tags", "aliases", "deprecated", "roles", "intensity", "bpm", "tempo", "mood", "energy",
-            "loopable", "vocals", "role", "name", "category"}
+            "loopable", "vocals", "role", "name", "category", "concept"}
 NOTO_CATEGORIES = {"Smileys and emotions": "smileys", "People": "people", "Animals and nature": "animals-nature",
                    "Food and drink": "food-drink", "Activities and events": "activities",
                    "Travel and places": "travel-places", "Objects": "objects", "Symbols": "symbols", "Flags": "flags"}
@@ -389,6 +390,12 @@ def cmd_meta(a: argparse.Namespace) -> None:
             ch = changes.setdefault(aid, {})
             ch.setdefault("category", NOTO_CATEGORIES.get((ic.get("categories") or [""])[0]))
             ch.setdefault("tags", list(dict.fromkeys(x.get("tags", []) + tags)))
+    if a.sfx_library:   # nve's docs/sfx-library/sfx-library.json: each concept lists its catalog sounds
+        lib = json.loads(Path(a.sfx_library).read_text(encoding="utf-8"))
+        for e in lib["entries"]:
+            for x in e.get("assets", []):
+                if x["id"] in new:
+                    changes.setdefault(x["id"], {}).setdefault("concept", e["id"])
     for aid, ch in changes.items():
         if aid not in new:
             die(f"meta: {aid} is not published")
@@ -529,6 +536,7 @@ def main() -> None:
     p.add_argument("--loopable", action="store_true", help="bgm: the file loops seamlessly")
     p.add_argument("--vocals", action="store_true", help="bgm: has sung or spoken vocals")
     p.add_argument("--name", help="emoji: short name, e.g. joy")
+    p.add_argument("--concept", help="sfx: concept id of nve's SFX library (whoosh, pop, boom…)")
     p.add_argument("--category", help="emoji: smileys, people, animals-nature, food-drink, activities, "
                                        "travel-places, objects, symbols or flags")
     p.add_argument("--replace", action="store_true",
@@ -540,6 +548,7 @@ def main() -> None:
     p = sub.add_parser("meta", help="change curated fields (tags, mood, category…) of published assets")
     p.add_argument("--file", help="JSON {\"<type>/<id>\": {\"field\": value or null}}")
     p.add_argument("--noto-api", help="emoji: fill category and tags from Noto's api.json (file or URL)")
+    p.add_argument("--sfx-library", help="sfx: fill concept from nve's docs/sfx-library/sfx-library.json")
     sub.add_parser("check")
     a = ap.parse_args()
     {"add": cmd_add, "build": cmd_build, "meta": cmd_meta, "check": cmd_check}[a.cmd](a)

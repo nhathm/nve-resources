@@ -42,6 +42,7 @@ python3 tools/curate.py add <file> --type bgm --id scissors --replace --license 
 # change curated fields only (no new files): tags, mood, energy, category…
 python3 tools/curate.py meta --file changes.json
 python3 tools/curate.py meta --noto-api https://googlefonts.github.io/noto-emoji-animation/data/api.json
+python3 tools/curate.py meta --sfx-library <nve>/docs/sfx-library/sfx-library.json
 ```
 
 | Pack | Catalog | Content |
@@ -51,5 +52,6 @@ python3 tools/curate.py meta --noto-api https://googlefonts.github.io/noto-emoji
 | `bgm/v1` | v3 | 57 music tracks (40 Kevin MacLeod CC BY 4.0, 17 Freesound CC0), -14 LUFS |
 | `sfx/v2` | v4 | 86 Freesound CC0 sounds, ambience beds at -24 LUFS |
 | `bgm/v2` | v5 | `scissors`, `second-coming-no-percussion` re-levelled to -14 LUFS (v1 files were -17.8 / -11.8); v5 also gives every emoji a Noto `category` and tags |
+| — | v6 | no new files: every sound effect gets a `concept` (nve's SFX library), used by nve's SFX cues (ADR 055) |
 
 `build` prints the catalog hash to pin in nve. CI runs `check` on every push.
