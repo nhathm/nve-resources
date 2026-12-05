@@ -17,6 +17,7 @@ cd nve-resources && git sparse-checkout set whisper-small-ct2-int8/v1
 | Resource | Version | Size | Licence |
 |---|---|---|---|
 | `whisper-small-ct2-int8` | v1 | 248 MB (6 parts) | MIT (OpenAI weights, SYSTRAN tooling) |
+| `whisper-large-v3-turbo-ct2-int8` | v1 | 814 MB (18 parts) | MIT (OpenAI weights, SYSTRAN tooling) |
 
 ## Asset library (`assets/`, nve ADR 054)
 
